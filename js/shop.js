@@ -147,7 +147,7 @@ async function fetchProducts(opts = {}) {
   let vs = [];
   if (ids.length) {
     let r = await variantsOf("id, product_id, name, price, in_stock, stock_left");
-    // ฐานข้อมูลที่ยังไม่ได้รัน backend/add_stock_left.sql ไม่มี stock_left: โหลดแบบเดิม ไม่โชว์จำนวน
+    // ฐานข้อมูลเก่าที่ view ยังไม่มี stock_left (ก่อนรัน security.sql ล่าสุด): โหลดแบบเดิม ไม่โชว์จำนวน
     if (r.error) r = await variantsOf("id, product_id, name, price, in_stock");
     vs = r.data;
   }
